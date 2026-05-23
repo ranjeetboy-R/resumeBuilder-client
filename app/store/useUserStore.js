@@ -104,7 +104,8 @@ const useUserStore = create(
 
                 } catch (error) {
                     const msg = error.response?.data?.message || "Something went wrong";
-                    toast.error(msg);
+                    console.log(msg);
+                    
                 }
                 finally {
                     set({ userLoading: false });

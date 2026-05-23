@@ -30,7 +30,7 @@ const page = () => {
         </div>
 
         {/* Delete account  */}
-        <button type='button' onClick={() => setDeleteModal(true)} className="md:w-fit flex items-center justify-center gap-2 px-7 cursor-pointer py-3 rounded-lg border border-zinc-400 active:scale-90 duration-200 hover:bg-red-600 hover:text-white text-slate-800">
+        <button type='button' onClick={() => setDeleteModal(true)} className="md:w-fit flex items-center justify-center gap-2 px-7 cursor-pointer py-3 rounded-lg border border-slate-300  hover:translate-x-1 active:scale-90 hover:bg-rose-100 duration-200 hover:border-l-4 hover:border-b-4 text-slate-800">
           <UserX className='size-4' />
           Delete account
         </button>
