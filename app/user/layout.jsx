@@ -6,10 +6,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation'
 import { RiMenu3Fill } from 'react-icons/ri'
-import Loading from '../Loading'
 import useUserStore from '../store/useUserStore'
 import { userPageItems } from '@/public/assests';
 import toast from 'react-hot-toast';
+import Loading from '../Loading';
 
 const userLayout = ({ children }) => {
     const { user, userLoading, logoutUser, getProfile } = useUserStore();
@@ -203,12 +203,6 @@ const userLayout = ({ children }) => {
                     <RiMenu3Fill className={`size-4`} />
                 </button>
             </nav>
-
-            {
-                userLoading &&
-                <Loading color="white" />
-            }
-
             {
                 phoneMenuOpen &&
                 <div className="fixed top-0 left-0 bg-black/60 w-full h-full"></div>

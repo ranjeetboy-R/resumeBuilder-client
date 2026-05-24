@@ -4,9 +4,9 @@ import React, { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowLeftIcon } from 'lucide-react'
 import { Empty } from 'antd'
 import useResumeStore from '@/app/store/useResumeStore'
-import Loader from '../../userComponents/Loader'
 import ResumePreview from '../../userComponents/ResumePreview'
 import Link from 'next/link'
+import Loading from '@/app/Loading'
 
 const Preview = ({ params }) => {
   const { getPublicResumeById } = useResumeStore();
@@ -56,7 +56,7 @@ const Preview = ({ params }) => {
     (
       <div>
         {isLoading ?
-          <Loader />
+          <Loading title="Fetching resume..." />
           :
           <div className="flex flex-col items-center justify-center h-screen">
             <Empty description="Something went wrong!" />

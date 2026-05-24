@@ -2,6 +2,7 @@ import { Signika_Negative } from "next/font/google";
 import "./globals.css";
 import InternetProvider from "./InternetProvider";
 import { Toaster } from "react-hot-toast";
+import Script from "next/script";
 
 const signika_Negative = Signika_Negative({
   subsets: ["latin"],
@@ -30,6 +31,12 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         {children}
+
+        <Script
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          strategy="lazyOnload"
+        />
+
         <InternetProvider />
         <Toaster />
       </body>

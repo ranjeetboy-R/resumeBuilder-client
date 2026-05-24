@@ -41,9 +41,13 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
 
           {/* Contact */}
           <section className="md:mb-10 mb-5 relative z-10">
-            <h3 className="text-xs tracking-widest text-zinc-400 mb-4">
-              CONTACT
-            </h3>
+            {
+              (data.personal_info?.phone || data.personal_info?.email || data.personal_info?.location) &&
+              <h3 className="text-xs tracking-widest text-zinc-400 mb-4">
+                CONTACT
+              </h3>
+            }
+
             <div className="space-y-3 text-sm">
               {data.personal_info?.phone && (
                 <div className="flex items-center gap-3">
@@ -117,13 +121,13 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
           {/* Header Card */}
           <div className="bg-white rounded-xl p-8 shadow-[-5px_5px_10px_rgba(0,0,0,0.1)] md:mb-10 mb-5">
             <h1 className="text-4xl font-bold capitalize text-zinc-900 tracking-wide">
-              {data.personal_info?.full_name || "Ranjeet Kumar"}
+              {data.personal_info?.full_name || "Your Name"}
             </h1>
             <p
               className="uppercase text-sm tracking-widest font-semibold mt-2"
               style={{ color: accentColor }}
             >
-              {data.personal_info?.profession || "Website Developer"}
+              {data.personal_info?.profession || ""}
             </p>
           </div>
 

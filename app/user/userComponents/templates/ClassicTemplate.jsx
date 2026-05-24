@@ -1,5 +1,5 @@
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
-import { RiLinkedinFill   } from "react-icons/ri";
+import { RiLinkedinFill } from "react-icons/ri";
 
 const ClassicTemplate = ({ data, accentColor }) => {
     const formatDate = (dateStr) => {
@@ -12,7 +12,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
     };
 
     return (
-        <div className="max-w-4xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
+        <div className=" md:w-4xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
             {/* Header */}
             <header className="text-center flex justify-between items-center mb-8 pb-6 border-b-2" style={{ borderColor: accentColor }}>
                 <div className="flex flex-col">
@@ -38,19 +38,19 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
                 <div className="flex max-w-90 flex-wrap justify-center gap-2 text-xs text-gray-500">
                     {data.personal_info?.location && (
-                        <div className="flex items-center gap-1">
+                        <div className="flex gap-1">
                             <MapPin style={{ color: accentColor }} className="size-4 opacity-60" />
                             <span>{data.personal_info.location}</span>
                         </div>
                     )}
                     {data.personal_info?.linkedin && (
-                        <div className="flex items-center gap-1">
-                            <RiLinkedinFill   style={{ color: accentColor }} className="size-4 opacity-60" />
+                        <div className="flex gap-1">
+                            <RiLinkedinFill style={{ color: accentColor }} className="size-4 opacity-60" />
                             <span className="break-all">{data.personal_info.linkedin}</span>
                         </div>
                     )}
                     {data.personal_info?.website && (
-                        <div className="flex items-center gap-1">
+                        <div className="flex gap-1">
                             <Globe style={{ color: accentColor }} className="size-4 opacity-60" />
                             <span className="break-all">{data.personal_info.website}</span>
                         </div>

@@ -1,12 +1,13 @@
 'use client'
 
+import Loading from '@/app/Loading';
 import useResumeStore from '@/app/store/useResumeStore'
 import { ResumeColors } from '@/public/assests';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 
 const PublicResumes = () => {
-  const { getPublicAllResumes } = useResumeStore();
+  const { getPublicAllResumes, publicResumeLoading } = useResumeStore();
   const [resumes, setResumes] = useState([]);
   const [msg, setMsg] = useState('');
   const router = useRouter();
@@ -17,7 +18,7 @@ const PublicResumes = () => {
       if (res && res.success) {
         setResumes(res.resumes)
       }
-      else if(res) {
+      else if (res) {
         setMsg(res.message);
       }
     }
@@ -25,10 +26,11 @@ const PublicResumes = () => {
   }, [])
 
   return (
-    <div className='md:p-5'>
+    <div className='md:p-5 min-h-screen pb-20'>
       <div className="flex flex-col gap-1">
         <h1 className='text-lg font-semibold text-slate-800'>Community Public Resumes</h1>
         <p className='text-sm text-slate-600'>Explore publicly shared resumes and discover modern resume styles and formats.</p>
+        <p className='text-green-600 font-medium'>Total Public Resumes - {resumes?.length || ''}</p>
       </div>
 
       {
@@ -48,11 +50,17 @@ const PublicResumes = () => {
                 className="group relative border hover:drop-shadow-xl font-medium cursor-pointer hover:scale-105 transition-all duration-300 flex flex-col items-center px-5 md:py-10 py-7 bg-white rounded-lg"
               >
 
-                <div className="flex flex-col">
-                  <h1 className='text-gray-800 text-lg text-center md:whitespace-nowrap capitalize'>
+                <div className="flex flex-col items-center">
+                  <h1 className='text-gray-800 text-lg md:whitespace-nowrap capitalize'>
                     {resume?.title === "" ? 'Untitled resume' : resume?.title}
                   </h1>
-                  <p className='text-xs text-gray-500 whitespace-nowrap mt-2'>Updated on 9 Jan 2026</p>
+                  {
+                    resume?.userName &&
+                    <h1 className='text-xs capitalize text-gray-500 whitespace-nowrap mt-2'>
+                      Created by {resume?.userName}
+                    </h1>
+                  }
+                  <p className='text-xs text-gray-500 whitespace-nowrap'>Updated on 9 Jan 2026</p>
                 </div>
 
 
@@ -63,6 +71,10 @@ const PublicResumes = () => {
           })
         }
       </div>
+      {
+        publicResumeLoading &&
+        <Loading title='Fetching resume...' />
+      }
     </div>
   )
 }

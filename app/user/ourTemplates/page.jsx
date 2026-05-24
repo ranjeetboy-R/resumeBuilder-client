@@ -1,4 +1,4 @@
-import { dummyResumesData, templates, templatesPreview } from '@/public/assests'
+import { templatesPreview } from '@/public/assests'
 import Image from 'next/image'
 import React from 'react'
 

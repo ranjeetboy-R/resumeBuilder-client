@@ -1,10 +1,13 @@
-import { Loader } from 'lucide-react'
 import React from 'react'
+import { Spin } from "antd";
 
-const Loading = ({color, size = '30px'}) => {
+const Loading = ({title=''}) => {
   return (
-    <div className='fixed top-0 left-0 w-full h-screen overflow-hidden bg-zinc-900/20 flex items-center justify-center'>
-        <Loader style={{width: size, height: size, color: color}} className={`animate-spin`} />
+    <div className="w-full h-full z-50 fixed top-0 left-0 flex justify-center items-center flex-col bg-black/10 backdrop-blur">
+        <Spin size='large' className='animate-pulse'/>
+        {
+          title && <h1 className='mt-2 text-gray-700 text-lg font-semibold'>{title}</h1>
+        }
     </div>
   )
 }

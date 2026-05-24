@@ -31,7 +31,7 @@ export const userPageItems = [
     },
     {
         title: "Templates",
-        href: '/user/templates',
+        href: '/user/ourTemplates',
         icon: LayoutTemplate
     },
     {

@@ -9,6 +9,7 @@ const useResumeStore = create(
         (set) => ({
             resume: null,
             publicResumes: [],
+            publicResumeLoading: false,
             publicResumeById: null,
             resumeByIdLoading: false,
             createResumeLoading: false,
@@ -87,6 +88,7 @@ const useResumeStore = create(
 
             getPublicAllResumes: async () => {
                 try {
+                    set({publicResumeLoading: true});
                     const { data } = await axiosInstance.get('/resume/get-publicResumes');
 
                     if (data.success) {
@@ -96,6 +98,9 @@ const useResumeStore = create(
                 } catch (error) {
                     const msg = error.response?.data?.message || "Something went wrong";
                     return { success: false, message: msg }
+                }
+                finally{
+                    set({publicResumeLoading: false});
                 }
             },
 
@@ -112,7 +117,7 @@ const useResumeStore = create(
                     const msg = error.response?.data?.message || "Something went wrong";
                     toast.error(msg);
                 }
-            }
+            },
 
         })
     )

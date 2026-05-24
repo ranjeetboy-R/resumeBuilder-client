@@ -9,7 +9,7 @@ import useResumeStore from '@/app/store/useResumeStore'
 import html2canvas from 'html2canvas-pro'
 
 const handleSharePage = ({ params }) => {
-  const { getPublicResumeById } = useResumeStore();
+  const { getResumeById } = useResumeStore();
   const [userResumeId, setUserResumeId] = useState(null)
   const [resumeData, setResumeData] = useState(null)
 
@@ -56,7 +56,7 @@ const handleSharePage = ({ params }) => {
   useEffect(() => {
     const loadExistingResume = async () => {
       if (userResumeId) {
-        const res = await getPublicResumeById(userResumeId);
+        const res = await getResumeById(userResumeId);
 
         if (res?.success) {
           setResumeData(res.resume)
@@ -70,17 +70,18 @@ const handleSharePage = ({ params }) => {
   return resumeData ?
     (
       <div className="max-w-3xl flex flex-col mx-auto p-10">
+        {
+          (resumeData?.isPaid && resumeData?.downloadEnabled) &&
+          <div className="flex items-center justify-end gap-5 mb-5">
+            <button onClick={downloadResumeImage} className="flex items-center py-2 px-4 gap-2 text-xs border border-slate-300 hover:bg-linear-to-br from-blue-100 to-blue-200 text-green-600 rounded-lg transition-all">
+              <DownloadIcon className='size-4' /> Download Image
+            </button>
 
-        <div className="flex items-center justify-end gap-5 mb-5">
-
-          <button onClick={downloadResumeImage} className="flex items-center py-2 px-4 gap-2 text-xs border border-slate-300 hover:bg-linear-to-br from-blue-100 to-blue-200 text-green-600 rounded-lg transition-all">
-            <DownloadIcon className='size-4' /> Download Image
-          </button>
-
-          <button onClick={downloadResumePdf} className="flex items-center py-2 px-4 gap-2 text-xs bg-linear-to-br from-green-100 to-green-200 text-green-600 rounded-lg ring-green-300 hover:ring transition-colors">
-            <DownloadIcon className='size-4' /> Download Pdf
-          </button>
-        </div>
+            <button onClick={downloadResumePdf} className="flex items-center py-2 px-4 gap-2 text-xs bg-linear-to-br from-green-100 to-green-200 text-green-600 rounded-lg ring-green-300 hover:ring transition-colors">
+              <DownloadIcon className='size-4' /> Download Pdf
+            </button>
+          </div>
+        }
 
         <div className="rounded-xl shadow-lg shadow-black/20 overflow-hidden">
           <ResumePreview

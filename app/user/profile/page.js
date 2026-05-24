@@ -1,10 +1,10 @@
 "use client"
 
-import Loading from '@/app/Loading';
 import useUserStore from '@/app/store/useUserStore'
 import { UserX } from 'lucide-react';
 import React, { useState } from 'react';
 import DeleteAccount from '../userComponents/DeleteAccount';
+import Loading from '@/app/Loading';
 
 const page = () => {
 
@@ -38,7 +38,7 @@ const page = () => {
 
       {
         userLoading &&
-        <Loading color="white" />
+        <Loading />
       }
 
       <DeleteAccount deleteModal={deleteModal} setDeleteModal={setDeleteModal} userId={user?.userId} />

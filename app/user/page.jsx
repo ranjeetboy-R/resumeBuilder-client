@@ -4,11 +4,12 @@ import React, { useEffect, useState } from 'react'
 import useUserStore from '../store/useUserStore'
 import { Edit2, Plus, Trash2, UserPen } from 'lucide-react';
 import useResumeStore from '../store/useResumeStore';
-import { Empty, Form, Input, Modal, Popconfirm } from 'antd';
+import { Form, Input, Modal, Popconfirm } from 'antd';
 import { ResumeColors } from '@/public/assests';
 import { useRouter } from 'next/navigation';
 import axiosInstance from '../axiosInstance';
 import toast from 'react-hot-toast';
+import Loading from '../Loading';
 
 const userDashboard = () => {
 
@@ -41,6 +42,7 @@ const userDashboard = () => {
     setEditResume(false);
     setEditResumeId('');
     setTitle('');
+    form.resetFields();
   }
 
   // Create resume 
@@ -101,7 +103,7 @@ const userDashboard = () => {
   }
 
   return (
-    <div className="flex flex-col ">
+    <div className="flex flex-col min-h-screen pb-20">
       {
         resumes.length === 0 &&
         <div className="mt-20 flex items-center justify-center flex-col">
@@ -114,66 +116,27 @@ const userDashboard = () => {
       }
 
       <div className="">
-        {/* Create resume modal  */}
-        <Modal
-          okButtonProps={{ size: "large" }}
-          cancelButtonProps={{ size: "large" }}
-          open={showCreateResume}
-          okText="Create Resume"
-          onCancel={handalCancel}
-          onOk={() => form.submit()}
-          centered
-        >
-          <h1 className='font-medium text-gray-600 mb-5'>Create a Resume</h1>
-          <Form onFinish={submitResumeForm} layout='vertical' form={form} className="flex flex-col gap-5 pb-3">
-            <Form.Item name='title' label="Title" rules={[{ required: true }]}>
-              <Input size='large' placeholder='Enter resume title...' className='capitalize!' />
-            </Form.Item>
-          </Form>
-        </Modal>
-
-        {/* Edit resume modal  */}
-        <Modal
-          open={editResume}
-          okText="Update"
-          onCancel={handalCancel}
-          onOk={() => form.submit()}
-          centered
-          confirmLoading={editResumeLoading}
-          okButtonProps={{
-            size: "large",
-            disabled: editResumeLoading,
-          }}
-          cancelButtonProps={{
-            size: "large",
-            disabled: editResumeLoading,
-          }}
-        >
-          <h1 className='font-medium text-gray-600 mb-5'>Edit Resume Title</h1>
-          <Form onFinish={editTitle} layout='vertical' form={form} className="flex flex-col gap-5 pb-3">
-            <Form.Item name='title' label="Title" rules={[{ required: true }]}>
-              <Input size='large' placeholder='Enter resume title...' className='capitalize!' />
-            </Form.Item>
-          </Form>
-        </Modal>
-
-        <div className="flex flex-col md:px-5 md:mt-3">
+        <div className="flex flex-col md:px-5">
 
           {
             resumes?.length > 0 &&
             <div className="flex items-center justify-between md:px-5 pb-3 rounded-md md:shadow-md p-2">
-            <h1 className='text-slate-700 font-semibold'>All Resumes</h1>
-            <button onClick={() => setShowCreateResume(true)} className="flex items-center gap-1 border border-slate-300 px-3 py-1.5 cursor-pointer rounded-lg hover:border-slate-400 hover:bg-green-200">
-              <Plus className='size-4' /> Create
-            </button>
-          </div>
+              <div className="flex flex-col">
+                <h1 className='text-slate-700 text-lg font-semibold'>All Resumes</h1>
+                <p className='text-green-600 text-sm font-medium'>Total Resumes - {resumes?.length || ''}</p>
+              </div>
+
+              <button onClick={() => setShowCreateResume(true)} className="flex items-center gap-1 border border-slate-300 px-3 py-1.5 cursor-pointer rounded-lg hover:border-r-4 transition-all hover:shadow hover:bg-green-50 shadow-black/20">
+                <Plus className='size-4' /> Create New
+              </button>
+            </div>
           }
 
           <div className="md:gap-5 mt-5 md:mt-8 gap-3 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2">
             {
               resumes?.map((resume, index) => {
                 const baseColor = ResumeColors[index % ResumeColors.length];
-                
+
                 return (
                   <div
                     onClick={() => router.push((resume.public && user?._id !== resume.userId) ? `/user/publicResumeView/${resume._id}` : `/user/builder/${resume._id}`)}
@@ -219,6 +182,53 @@ const userDashboard = () => {
           </div>
         </div>
       </div>
+      {
+        loadingResume &&
+        <Loading title='Fetching resume...' />
+      }
+
+       {/* Create resume modal  */}
+        <Modal
+          okButtonProps={{ size: "large" }}
+          cancelButtonProps={{ size: "large" }}
+          open={showCreateResume}
+          okText="Create Resume"
+          onCancel={handalCancel}
+          onOk={() => form.submit()}
+          centered
+        >
+          <h1 className='font-medium text-gray-600 mb-5'>Create a Resume</h1>
+          <Form onFinish={submitResumeForm} layout='vertical' form={form} className="flex flex-col gap-5 pb-3">
+            <Form.Item name='title' label="Title" rules={[{ required: true }]}>
+              <Input autoFocus size='large' placeholder='Enter resume title...' className='capitalize!' />
+            </Form.Item>
+          </Form>
+        </Modal>
+
+        {/* Edit resume modal  */}
+        <Modal
+          open={editResume}
+          okText="Update"
+          onCancel={handalCancel}
+          onOk={() => form.submit()}
+          centered
+          confirmLoading={editResumeLoading}
+          okButtonProps={{
+            size: "large",
+            disabled: editResumeLoading,
+          }}
+          cancelButtonProps={{
+            size: "large",
+            disabled: editResumeLoading,
+          }}
+        >
+          <h1 className='font-medium text-gray-600 mb-5'>Edit Resume Title</h1>
+          <Form onFinish={editTitle} layout='vertical' form={form} className="flex flex-col gap-5 pb-3">
+            <Form.Item name='title' label="Title" rules={[{ required: true }]}>
+              <Input autoFocus size='large' placeholder='Enter resume title...' className='capitalize!' />
+            </Form.Item>
+          </Form>
+        </Modal>
     </div>
   )
 }
