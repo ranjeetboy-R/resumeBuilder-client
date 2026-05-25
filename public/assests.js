@@ -1,9 +1,10 @@
-import { LayoutDashboard, LayoutTemplate, Mail, Network, User2Icon, WalletCards } from "lucide-react";
-import { RiAdminLine, RiIdCardLine, RiOpenArmLine, RiUser3Line, RiUserAddLine, RiUserCommunityLine } from "react-icons/ri";
+import { LayoutDashboard, LayoutTemplate, Mail, User2Icon } from "lucide-react";
+import { RiIdCardLine, RiUser3Line, RiUserCommunityLine } from "react-icons/ri";
 import classic from '@/public/classic.png';
 import modern from '@/public/modern.png';
 import minimal from '@/public/minimal.png';
 import minimalImage from '@/public/minimalImage.png';
+import dummyProfile from '@/public/dummy_profile.webp'
 
 export const adminPageItems = [
     {
@@ -136,25 +137,45 @@ export const colors = [
 export const templates = [
     {
         id: "classic",
-        name: "Classic",
-        preview: "A clean, traditional resume format with clean sections and professional typography"
+        name: "Classic Professional",
+        preview: "A traditional ATS-friendly resume layout with structured sections, clean typography, and formal corporate design."
     },
     {
         id: "modern",
-        name: "Modern",
-        preview: "Sleek design with strategic use of color and modern fonts choices"
+        name: "Modern Professional",
+        preview: "A sleek and balanced layout with modern spacing, accent highlights, and improved visual hierarchy for tech and startup roles."
     },
     {
         id: "minimal-image",
         name: "Minimal Image",
-        preview: "Minimal design with a single and clean typography"
+        preview: "A minimal layout featuring a clean profile image section with simple typography and focused content structure."
     },
     {
         id: "minimal",
-        name: "Minimal",
-        preview: "Ultra-clean design that puts your content front and center"
+        name: "Ultra Minimal",
+        preview: "A distraction-free resume design focused purely on content with maximum readability and clean spacing."
     },
-]
+    {
+        id: "template1",
+        name: "Editorial Grid",
+        preview: "A print-inspired grid layout with structured columns, ideal for professional corporate and academic resumes."
+    },
+    {
+        id: "template2",
+        name: "Card Stack Layout",
+        preview: "A modern card-based design where each section is separated into soft elevated blocks for better readability."
+    },
+    {
+        id: "template3",
+        name: "Sidebar Professional",
+        preview: "A structured two-column layout with a dedicated sidebar for profile, skills, and contact details."
+    },
+    {
+        id: "template4",
+        name: "Modern Clean Flow",
+        preview: "A vertically flowing clean layout with subtle sections and smooth visual hierarchy for a polished resume experience."
+    }
+];
 
 export const templatesPreview = [
     {
@@ -191,7 +212,7 @@ export const templatesPreview = [
 //         linkedin: "https://www.linkedin.com/in/rileymorgan",
 //         website: "https://www.rileym.dev",
 //         profession: "Backend Developer",
-//         image: dummy_profile
+//         image: dummyProfile
 //     },
 //     _id: "89f4c53d3e6gg59397dd259g",
 //     userId: "89e3f1cedg3997fgh14f8f09",

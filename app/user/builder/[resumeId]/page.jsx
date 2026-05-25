@@ -247,16 +247,16 @@ const ResumeBuilder = ({ params }) => {
   const detectIsChanges = JSON.stringify(resumeData) !== JSON.stringify(changeDitect)
 
   return (
-    <div className="flex flex-col min-h-screen w-full mb-20">
+    <div className="flex justify-center min-h-screen w-full mb-20">
       <div className="grid lg:grid-cols-12 gap-5">
 
         {/* Left Panel - Form */}
-        <div className="relative flex flex-col lg:col-span-5 overflow-hidden">
+        <div className="relative flex flex-col md:mt-0 mt-3 w-full lg:col-span-5 overflow-hidden">
           <Link href={'/user'} className='text-gray-400 w-fit hover:text-gray-600 transition-all text-sm font-medium mb-5 flex items-center gap-1'>
             <ArrowLeft size={15} /> Back to Dashboard
           </Link>
 
-          <div className="relative bg-white shadow-sm border border-gray-200 p-6 pt-1">
+          <div className="relative bg-white shadow-sm border border-gray-200 md:p-6 p-3 pt-1">
             {/* Progress bar using activeSectionIndex */}
             <hr className='absolute top-0 left-0 right-0 border-3 border-gray-200' />
             <hr className='absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-green-300 via-cyan-300 to-pink-300 border-none transition-all duration-1000' style={{ width: `${activeSectionIndex * 100 / (sections.length - 1)}%` }} />
@@ -280,13 +280,13 @@ const ResumeBuilder = ({ params }) => {
               <div className="flex items-center">
                 {activeSectionIndex !== 0 &&
                   (
-                    <button onClick={() => setActiveSectionIndex((prevIndex) => Math.max(prevIndex - 1, 0))} className='flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-all' disabled={activeSectionIndex === 0}>
+                    <button onClick={() => setActiveSectionIndex((prevIndex) => Math.max(prevIndex - 1, 0))} className='flex items-center gap-1 md:px-3 px-1 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-all' disabled={activeSectionIndex === 0}>
                       <ChevronLeft size={15} /> Previous
                     </button>
                   )
                 }
 
-                <button onClick={() => setActiveSectionIndex((prevIndex) => Math.min(prevIndex + 1, sections.length - 1))} className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-all ${activeSectionIndex === sections.length - 1 && 'opacity-50'}`} disabled={activeSectionIndex === sections.length - 1}>
+                <button onClick={() => setActiveSectionIndex((prevIndex) => Math.min(prevIndex + 1, sections.length - 1))} className={`flex items-center gap-1 md:px-3 px-1 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-all ${activeSectionIndex === sections.length - 1 && 'opacity-50'}`} disabled={activeSectionIndex === sections.length - 1}>
                   Next <ChevronRight size={15} />
                 </button>
               </div>
@@ -340,8 +340,8 @@ const ResumeBuilder = ({ params }) => {
         </div>
 
         {/* Right Panel - Preview */}
-        <div className="lg:col-span-7 -mt-3 flex flex-col">
-          <div className="flex items-center md:justify-end justify-center py-2.5 gap-2">
+        <div className="lg:col-span-7 w-full md:-mt-3 flex flex-col gap-3 md:gap-0">
+          <div className="flex items-center justify-end py-2.5 gap-2">
             {(resumeData?.isPaid && resumeData?.downloadEnabled) &&
               <button onClick={handleShare} className="flex items-center py-2 px-4 gap-2 text-xs bg-linear-to-br from-teal-100 to-teal-200 text-teal-600 rounded-lg ring-teal-300 hover:ring transition-colors">
                 <Share2Icon className='size-4' /> Share
@@ -362,11 +362,13 @@ const ResumeBuilder = ({ params }) => {
               (resumeData?.isPaid && resumeData?.downloadEnabled) ?
                 <div className="flex items-center gap-2">
                   <button onClick={downloadResumePdf} className="flex items-center py-2 px-4 gap-2 text-xs bg-linear-to-br from-green-100 to-green-200 text-teal-600 rounded-lg ring-green-300 hover:ring transition-colors">
-                    <DownloadIcon className='size-4' /> Download Pdf
+                    <DownloadIcon className='size-4' /> 
+                      <p className='md:block hidden'>Download</p> Pdf
                   </button>
 
                   <button onClick={downloadResumeImage} className="flex items-center py-2 px-4 gap-2 text-xs bg-linear-to-br from-green-100 to-green-200 text-teal-600 rounded-lg ring-green-300 hover:ring transition-colors">
-                    <DownloadIcon className='size-4' /> Download Image
+                    <DownloadIcon className='size-4' /> 
+                    <p className='md:block hidden'>Download</p> Image
                   </button>
                 </div>
                 :
@@ -378,12 +380,13 @@ const ResumeBuilder = ({ params }) => {
 
           <div className="relative overflow-hidden">
             <ResumePreview data={resumeData} template={resumeData.template} accentColor={resumeData.accent_color} />
+
             {
               !(resumeData?.isPaid && resumeData?.downloadEnabled) &&
               <div className="h-250 absolute z-0 top-0 left-0 m-10 text-3xl w-full grid grid-cols-2">
                 {
                   Array(8).fill(0).map((_, i) => (
-                    <p className="-rotate-45 text-center whitespace-nowrap text-slate-300/30 select-none ml-20">Run CV</p>
+                    <p key={i} className="-rotate-45 text-center whitespace-nowrap text-slate-300/30 select-none ml-20">Run CV</p>
                   ))
                 }
               </div>
@@ -391,6 +394,7 @@ const ResumeBuilder = ({ params }) => {
           </div>
 
         </div>
+
       </div>
 
       {

@@ -30,7 +30,7 @@ const ColorPicker = ({ selectedColor, onChange }) => {
             className="flex items-center gap-1 text-sm text-blue-600 ring-purple-300 hover:ring transition-all px-3 py-2 rounded-lg"
             >
                 <Palette size={16} />
-                <span className='capitalize font-semibold max-sm:hidden'>{colorName}</span>
+                <span className='capitalize font-semibold'>{colorName}</span>
             </button>
             {
                 isOpen && (

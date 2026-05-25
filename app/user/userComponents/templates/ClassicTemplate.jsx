@@ -12,7 +12,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
     };
 
     return (
-        <div className=" md:w-4xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
+        <div className=" max-w-6xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
             {/* Header */}
             <header className="text-center flex justify-between items-center mb-8 pb-6 border-b-2" style={{ borderColor: accentColor }}>
                 <div className="flex flex-col">

@@ -66,6 +66,7 @@ const useUserStore = create(
 
                     if (data.success) {
                         localStorage.removeItem("user storage");
+                        set({user: null})
                         return { success: true, message: data.message };
                     }
                 } catch (error) {
@@ -104,7 +105,6 @@ const useUserStore = create(
 
                 } catch (error) {
                     const msg = error.response?.data?.message || "Something went wrong";
-                    console.log(msg);
                     
                 }
                 finally {
